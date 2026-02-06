@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1a">
+  <title>GameVault — Магазин игр</title>
+  
+  <!-- Telegram WebApp Script -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span>GameVault</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="favoritesBtn" aria-label="Избранное">
+          ♡
+        </button>
+        <button class="header-btn" id="cartBtn" aria-label="Корзина">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-container">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Поиск игр...">
+    </div>
+  </div>
+
+  <!-- Banner Slider -->
+  <section class="banner-section">
+    <div class="banner-slider">
+      <div class="banner-track" id="bannerTrack">
+        <!-- Banner slides will be rendered by JS -->
+      </div>
+      <div class="banner-dots" id="bannerDots">
+        <!-- Dots will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Filters -->
+  <section class="filters-section">
+    <div class="filters-row">
+      <button class="filter-btn active" data-filter="all">
+        <span class="icon">🎯</span>
+        Все
+      </button>
+      <button class="filter-btn" data-filter="steam">
+        <span class="icon">💨</span>
+        Steam
+      </button>
+      <button class="filter-btn" data-filter="playstation">
+        <span class="icon">🎮</span>
+        PlayStation
+      </button>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <div class="section-header">
+    <h2 class="section-title">Популярные игры</h2>
+    <a href="#" class="section-link">Смотреть все →</a>
+  </div>
+
+  <section class="games-section">
+    <div class="games-grid" id="gamesGrid">
+      <!-- Game cards will be rendered by JS -->
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-content">
+      <button class="nav-item active" data-page="home">
+        <span class="icon">🏠</span>
+        <span>Главная</span>
+      </button>
+      <button class="nav-item" data-page="catalog">
+        <span class="icon">🎮</span>
+        <span>Каталог</span>
+      </button>
+      <button class="nav-item" data-page="cart">
+        <span class="icon">🛒</span>
+        <span>Корзина</span>
+      </button>
+      <button class="nav-item" data-page="profile">
+        <span class="icon">👤</span>
+        <span>Профиль</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Game Detail Modal -->
+  <div class="modal-overlay" id="gameModalOverlay"></div>
+  <div class="modal" id="gameModal">
+    <div class="modal-header">
+      <h3 class="modal-title">Информация об игре</h3>
+      <button class="modal-close" id="closeGameModal">✕</button>
+    </div>
+    <div class="modal-body" id="gameDetailContent">
+      <!-- Game details will be rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModalOverlay"></div>
+  <div class="modal" id="cartModal">
+    <div class="modal-header">
+      <h3 class="modal-title">Корзина</h3>
+      <button class="modal-close" id="closeCartModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Корзина пуста</p>
+        <p style="font-size: 0.85rem; margin-top: 8px;">Добавьте игры из каталога</p>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be rendered by JS -->
+      </div>
+      <div class="cart-summary hidden" id="cartSummary">
+        <div class="cart-total">
+          <span class="cart-total-label">Итого:</span>
+          <span class="cart-total-value" id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn-primary" onclick="checkout()">
+          Оформить заказ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
